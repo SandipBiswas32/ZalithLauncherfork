@@ -394,6 +394,9 @@ public final class JREUtils {
         // that we ship with Java (since it may be older than what's needed)
         userArgs.add("-Dorg.lwjgl.freetype.libname="+ DIR_NATIVE_LIB +"/libfreetype.so");
 
+        // SPIRV-Cross is built as a shared C library, which has a different name
+        userArgs.add("-Dorg.lwjgl.spvc.libname=spirv-cross-c-shared");
+
         // Some phones are not using the right number of cores, fix that
         userArgs.add("-XX:ActiveProcessorCount=" + java.lang.Runtime.getRuntime().availableProcessors());
 

@@ -36,4 +36,9 @@ java {
 
 dependencies {
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
+    // Extra LWJGL modules used by Minecraft 26.x. Not transitive, so the patched core jar in libs stays in use.
+    implementation("org.lwjgl:lwjgl-vulkan:3.3.6") { isTransitive = false }
+    implementation("org.lwjgl:lwjgl-shaderc:3.3.6") { isTransitive = false }
+    implementation("org.lwjgl:lwjgl-spvc:3.3.6") { isTransitive = false }
+    implementation("org.lwjgl:lwjgl-vma:3.3.6") { isTransitive = false }
 }
