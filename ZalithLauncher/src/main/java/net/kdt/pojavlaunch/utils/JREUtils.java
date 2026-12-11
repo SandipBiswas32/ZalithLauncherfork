@@ -422,6 +422,15 @@ public final class JREUtils {
             ErrorActivity.showExitMessage(activity, exitCode, false);
         }
         EventBus.getDefault().post(new JvmExitEvent(exitCode));
+
+        // Minecraft 26.x can return from the JVM without calling exit(), so the exit hook never runs
+        // and the game screen stays frozen on its last frame. Close the game process ourselves.
+        if (exitCode == 0 && gameVersion != null) {
+            activity.runOnUiThread(() -> {
+                activity.finish();
+                ZHTools.killProcess();
+            });
+        }
     }
 
     public static void launchWithUtils(
