@@ -189,6 +189,13 @@ class VideoSettingsFragment : AbstractSettingsFragment(R.layout.settings_fragmen
 
         SwitchSettingsWrapper(
             context,
+            AllSettings.maxRefreshRate,
+            binding.maxRefreshRateLayout,
+            binding.maxRefreshRate
+        )
+
+        SwitchSettingsWrapper(
+            context,
             AllSettings.alternateSurface,
             binding.alternateSurfaceLayout,
             binding.alternateSurface

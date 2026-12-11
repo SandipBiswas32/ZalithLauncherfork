@@ -32,6 +32,9 @@ class AllSettings {
         val sustainedPerformance = BooleanSettingUnit("sustainedPerformance", false)
 
         @JvmStatic
+        val maxRefreshRate = BooleanSettingUnit("max_refresh_rate", false)
+
+        @JvmStatic
         val alternateSurface = BooleanSettingUnit("alternate_surface", false)
 
         @JvmStatic
