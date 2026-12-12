@@ -29,10 +29,10 @@ class AllSettings {
         val resolutionRatio = IntSettingUnit("resolutionRatio", 100)
 
         @JvmStatic
-        val sustainedPerformance = BooleanSettingUnit("sustainedPerformance", false)
+        val sustainedPerformance = BooleanSettingUnit("sustainedPerformance", true)
 
         @JvmStatic
-        val maxRefreshRate = BooleanSettingUnit("max_refresh_rate", false)
+        val maxRefreshRate = BooleanSettingUnit("max_refresh_rate", true)
 
         @JvmStatic
         val alternateSurface = BooleanSettingUnit("alternate_surface", false)
@@ -115,7 +115,7 @@ class AllSettings {
         val selectRuntimeMode = StringSettingUnit("selectRuntimeMode", "auto")
 
         @JvmStatic
-        val javaArgs = StringSettingUnit("javaArgs", "")
+        val javaArgs = StringSettingUnit("javaArgs", "-XX:+UseG1GC -XX:MaxGCPauseMillis=50 -XX:+ParallelRefProcEnabled")
 
         @JvmStatic
         val ramAllocation = lazy {

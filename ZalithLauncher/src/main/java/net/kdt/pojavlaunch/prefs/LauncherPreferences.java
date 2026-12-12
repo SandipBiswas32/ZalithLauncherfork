@@ -60,8 +60,9 @@ public class LauncherPreferences {
 
         if (deviceRam < 3064) return 936;
         if (deviceRam < 4096) return 1144;
-        if (deviceRam < 6144) return 1536;
-        return 2048; //Default RAM allocation for 64 bits
+        // 6 GB phones report roughly 5.5 GB: 2.5 GB leaves room for Android and avoids long GC pauses
+        if (deviceRam < 6144) return 2560;
+        return 3072;
     }
 
     /** Compute the notch size to avoid being out of bounds */
